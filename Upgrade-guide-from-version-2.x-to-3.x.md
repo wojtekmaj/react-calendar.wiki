@@ -9,3 +9,6 @@ Functions passed as `formatMonth`, `formatMonthYear` (along with a newly added `
 ## `onActiveDateChange` was renamed to `onActiveStartDateChange`
 
 For better clarity on what this `onActiveDateChange` callback is for, it got renamed to `onActiveStartDateChange` for it to be in line with `activeStartDate` prop.
+
+## "Now" tiles have new default styling
+"Now" tiles (current day/month/year/decade…) have new default styling with yellow highlight. If you don't want the new highlight, remove it using by applying your own styling to `.react-calendar__tile--now` class.
