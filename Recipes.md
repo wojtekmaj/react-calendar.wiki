@@ -20,7 +20,7 @@ function MyApp() {
 }
 ```
 
-## Selectively disable dates
+## Selectively disable tiles
 
 ```js
 import React, { useState } from 'react';
@@ -61,7 +61,7 @@ function isSameDay(a, b) {
 }
 ```
 
-## Selectively style tiles dates
+## Selectively style tiles
 
 ```js
 import React, { useState } from 'react';
