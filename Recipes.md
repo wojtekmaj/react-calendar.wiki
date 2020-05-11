@@ -61,6 +61,55 @@ function isSameDay(a, b) {
 }
 ```
 
+## Disable date ranges
+
+```js
+import React, { useState } from 'react';
+import Calendar from 'react-calendar';
+
+const disabledRanges = [
+  [in3Days, in5Days],
+  [in13Days, in15Days],
+];
+
+function tileDisabled({ date, view }) {
+  // Add class to tiles in month view only
+  if (view === 'month') {
+    // Check if a date React-Calendar wants to check is within any of the ranges
+    return isWithinRanges(date, disabledRanges);
+  }
+}
+
+function MyApp() {
+  const [date, onChange] = useState(now);
+
+  return (
+    <Calendar
+      onChange={onChange}
+      value={date}
+      tileDisabled={tileDisabled}
+    />
+  );
+}
+```
+
+If you need to support a dynamic list of disabled dates, you can move `tileDisabled` function to `MyApp` function body. Use `useCallback` for optimal performance and update `tileDisabled` function only if necessary.
+
+The way you check if the date is within given ranges (`isWithinRanges`) is up to you. For example, you can use `date-fns`:
+
+```js
+import { isWithinInterval } from "date-fns";
+
+function isWithinRange(date, range) {
+  return isWithinInterval(date, { start: range[0], end: range[1] });
+}
+
+function isWithinRanges(date, ranges) {
+  return ranges.some(range => isWithinRange(date, range));
+}
+
+```
+
 ## Selectively style tiles
 
 ```js
