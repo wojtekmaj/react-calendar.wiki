@@ -1,25 +1,60 @@
 ## Display simple calendar
 
 ```js
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import Calendar from 'react-calendar';
 
-export default class Test extends Component {
-  state = {
-    value: new Date(),
+function MyApp() {
+  const [value, setValue] = useState(new Date());
+
+  function onChange(nextValue) {
+    setValue(nextValue);
   }
 
-  onChange = value => this.setState({ value })
+  return (
+    <Calendar
+      onChange={onChange}
+      value={value}
+    />
+  );
+}
+```
 
-  render() {
-    const { value } = this.state;
+## Selectively disable dates
 
-    return (
-      <Calendar
-        onChange={this.onChange}
-        value={value}
-      />
-    );
+```js
+import React, { useState } from 'react';
+import Calendar from 'react-calendar';
+
+const disabledDates = [tomorrow, in3Days, in5Days];
+
+function tileDisabled({ date, view }) {
+  // Disable tiles in month view only
+  if (view === 'month') {
+    // Check if a date React-Calendar wants to check is on the list of disabled dates
+    return disabledDates.find(dDate => isSameDay(dDate, date));
   }
+}
+
+function MyApp() {
+  const [value, setValue] = useState(new Date());
+
+  return (
+    <Calendar
+      onChange={onChange}
+      value={date}
+      tileDisabled={tileDisabled}
+    />
+  );
+}
+```
+
+The way you compare dates (`isSameDay`) is up to you. For example, you can use `date-fns`:
+
+```js
+import { differenceInCalendarDays } from 'date-fns';
+
+function isSameDay(a, b) {
+  return differenceInCalendarDays(a, b) === 0;
 }
 ```
