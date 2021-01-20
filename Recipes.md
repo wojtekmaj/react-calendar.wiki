@@ -122,7 +122,7 @@ function tileClassName({ date, view }) {
   // Add class to tiles in month view only
   if (view === 'month') {
     // Check if a date React-Calendar wants to check is on the list of dates to add class to
-    if (disabledDates.find(dDate => isSameDay(dDate, date))) {
+    if (datesToAddClassTo.find(dDate => isSameDay(dDate, date))) {
       return 'myClassName';
     }
   }
@@ -141,4 +141,37 @@ function MyApp() {
 }
 ```
 
-If you need to support a dynamic list of disabled dates, you can move `tileClassName` function to `MyApp` function body. Use `useCallback` for optimal performance and update `tileClassName` function only if necessary.
+If you need to support a dynamic list of dates, you can move `tileClassName` function to `MyApp` function body. Use `useCallback` for optimal performance and update `tileClassName` function only if necessary.
+
+## Selectively add content to tiles
+
+```js
+import React, { useState } from 'react';
+import Calendar from 'react-calendar';
+
+const datesToAddContentTo = [tomorrow, in3Days, in5Days];
+
+function tileContent({ date, view }) {
+  // Add class to tiles in month view only
+  if (view === 'month') {
+    // Check if a date React-Calendar wants to check is on the list of dates to add class to
+    if (datesToAddContentTo.find(dDate => isSameDay(dDate, date))) {
+      return 'My content';
+    }
+  }
+}
+
+function MyApp() {
+  const [value, setValue] = useState(new Date());
+
+  return (
+    <Calendar
+      onChange={onChange}
+      value={date}
+      tileContent={tileContent}
+    />
+  );
+}
+```
+
+If you need to support a dynamic list of dates, you can move `tileContent` function to `MyApp` function body. Use `useCallback` for optimal performance and update `tileContent` function only if necessary.
